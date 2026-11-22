@@ -39,12 +39,27 @@ curl -s localhost:8001/api/state | python3 -c "import json,sys; d=json.load(sys.
 
 `source` must read `esp32` and `age_minutes` should stay under 2. If it still reads `simulated`, no ingest reached the server — check the firmware's `API_BASE`, the port, and the firewall. Wiring, ADC calibration notes and the four hardware cautions are at the top of the sketch.
 
+### Wiring (L298N)
+
+| ESP32 | Device |
+|---|---|
+| `GPIO34` | probe `AOUT` (3.3 V max) |
+| `3V3` | probe `VCC` |
+| `GPIO26` | L298N `IN1` |
+| `GND` | probe `GND`, L298N `IN2`, L298N `GND`, supply − |
+
+L298N `ENA` has its jumper fitted; `OUT1`/`OUT2` go to the pump and `+12V` takes the 7–12 V supply. The `IN2` pin must not float, and the supply ground must be common with the ESP32.
+
+### When data stops
+
+If `source` flips back to `simulated` after working, check the laptop's LAN IP first: joining a different WiFi changes the address while `API_BASE` on the board stays fixed, so every post goes to a dead IP. Reconnect to the original network or reflash with the new IP. A probe whose `AOUT` or `GND` is loose reads 0 % or 100 %, not a stable value.
+
 ---
 
 ## What is live
 
 ```
- ESP32 probe ──POST /ingest (60 s)──> SQLite ──> Random Forest ──> decision
+ ESP32 probe ──POST /ingest (2 s, 1 row/min)──> SQLite ──> Random Forest ──> decision
       ^                                  │                            │
       └──── GET /command (one-shot) ──────┴── state machine ──> dashboard (3 s)
                                                     │
