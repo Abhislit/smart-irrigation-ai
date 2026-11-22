@@ -5,12 +5,12 @@
  * Commands are one-shot: each id is executed once and acknowledged on the next
  * ingest. All pump safety is enforced here, never in Python.
  *
- * Wiring
- *   probe VCC -> GPIO25 (powered only while reading)
- *   probe AOUT -> GPIO34 (ADC1)
- *   probe GND -> GND
- *   pump + -> 5 V adapter +, pump - -> MOSFET drain, gate -> GPIO26
- *   1N4007 across the pump, cathode to +5 V; all grounds common
+ * Wiring (L298N module)
+ *   probe VCC -> 3V3 (steady power; GPIO25 is pulsed and may not settle in 400 ms)
+ *   probe AOUT -> GPIO34 (ADC1, 3.3 V max — never use VIN/5 V here)
+ *   probe GND -> ESP32 GND
+ *   L298N IN1 -> GPIO26, IN2 -> GND, ENA jumper fitted
+ *   L298N OUT1/OUT2 -> pump; +12V -> 7-12 V supply; GND common with ESP32
  */
 
 #include <WiFi.h>
