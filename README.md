@@ -1,6 +1,6 @@
 # Smart Irrigation — live 15-minute forecast
 
-A B.Tech major project with **one capacitive moisture probe, one submersible pump and one ESP32 on WiFi**. The laptop runs a small Python server: it logs a reading every 60 s, predicts soil moisture 15 minutes ahead with a Random Forest regressor, explains a watering decision, and serves a dashboard that updates every 3 s. The pump's hard safety limits live in firmware, not in Python.
+A B.Tech major project with **one capacitive moisture probe, one submersible pump and one ESP32 on WiFi**. The laptop runs a small Python server: it samples the probe every 2 s and stores one reading per minute, predicts soil moisture 15 minutes ahead with a Random Forest regressor, explains a watering decision, and serves a dashboard that updates every 3 s. The pump's hard safety limits live in firmware, not in Python.
 
 No cloud account, no GPU, no API key, no frontend dependencies or CDN.
 
@@ -11,7 +11,7 @@ No cloud account, no GPU, no API key, no frontend dependencies or CDN.
 Dependencies are already in `./.deps`; `run.sh` only puts that folder on `PYTHONPATH` (this machine has no `python3-venv`).
 
 ```sh
-./run.sh -m unittest discover -s src -p test_project.py   # 23 tests
+./run.sh -m unittest discover -s src -p test_project.py   # 40 tests
 ./run.sh src/server.py                                     # http://localhost:8000
 PORT=8001 ./run.sh src/server.py                            # if port 8000 is in use
 ```
@@ -29,7 +29,7 @@ The ESP32 sketch is `firmware/esp32_realtime.ino`. Before flashing, set:
 - `WIFI_SSID`, `WIFI_PASS` — the same WiFi the laptop is on;
 - `API_BASE` — `http://<laptop-LAN-IP>:<port>`. The server prints the exact line to paste when it starts, for example `ESP32: set API_BASE = "http://192.168.1.12:8001"`.
 
-Laptop and ESP32 must be on the same network. The laptop firewall must allow inbound TCP on that port. The sketch posts one reading per 60 s to `/ingest` and polls `/command`.
+Laptop and ESP32 must be on the same network. The laptop firewall must allow inbound TCP on that port. The sketch samples every 2 s and posts to `/ingest` at that rate; the server keeps one row per minute so the model's 15-row horizon still means 15 minutes. It polls `/command` on every post.
 
 Confirm data is arriving:
 
