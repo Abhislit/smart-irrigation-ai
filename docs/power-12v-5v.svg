@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#111827"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="720" fill="#ffffff"/>
+  <text x="600" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#111827">12 V Adapter → 5 V Relay + ESP32 Power</text>
+  <text x="600" y="68" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#4b5563">The relay coil and ESP32 need 5 V. Only the L298N motor supply takes 12 V.</text>
+
+  <!-- 12V adapter -->
+  <rect x="50" y="270" width="190" height="130" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="145" y="304" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#1b5e20">12 V adapter</text>
+  <text x="145" y="330" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#1b5e20">≥ 2 A recommended</text>
+  <circle cx="240" cy="315" r="5" fill="#2e7d32"/>
+  <circle cx="240" cy="365" r="5" fill="#2e7d32"/>
+  <text x="220" y="309" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#1b5e20">+</text>
+  <text x="220" y="371" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#1b5e20">−</text>
+
+  <!-- Buck -->
+  <rect x="360" y="160" width="230" height="140" rx="12" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="475" y="194" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#e65100">Buck converter</text>
+  <text x="475" y="218" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#e65100">12 V → 5 V, ≥ 1 A</text>
+  <text x="475" y="240" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#6b7280">set output to 5.0 V first</text>
+  <circle cx="360" cy="230" r="5" fill="#ef6c00"/>
+  <circle cx="360" cy="285" r="5" fill="#ef6c00"/>
+  <circle cx="590" cy="230" r="5" fill="#ef6c00"/>
+  <circle cx="590" cy="285" r="5" fill="#ef6c00"/>
+
+  <!-- 5V rail -->
+  <rect x="700" y="160" width="220" height="76" rx="12" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="810" y="192" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#0d47a1">5 V rail</text>
+  <text x="810" y="215" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0d47a1">ESP32 + relay coil</text>
+  <circle cx="700" cy="198" r="5" fill="#1565c0"/>
+
+  <!-- ESP32 -->
+  <rect x="700" y="310" width="180" height="110" rx="12" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="790" y="344" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0d47a1">ESP32</text>
+  <text x="790" y="370" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0d47a1">5V / VIN + GND</text>
+  <text x="790" y="392" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#6b7280">power from 5 V rail</text>
+  <circle cx="790" cy="310" r="5" fill="#1565c0"/>
+
+  <!-- Relay -->
+  <rect x="930" y="310" width="200" height="110" rx="12" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="1030" y="344" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#e65100">5 V relay module</text>
+  <text x="1030" y="370" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#e65100">VCC = 5 V, GND = common</text>
+  <text x="1030" y="392" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#6b7280">IN = GPIO26 (3.3 V logic)</text>
+  <circle cx="930" cy="310" r="5" fill="#ef6c00"/>
+
+  <!-- L298N -->
+  <rect x="360" y="430" width="230" height="130" rx="12" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="475" y="464" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#e65100">L298N (motor only)</text>
+  <text x="475" y="488" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#e65100">+12V = 12 V adapter</text>
+  <text x="475" y="510" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#e65100">GND = common ground</text>
+  <text x="475" y="532" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#6b7280">optional if using relay for pump</text>
+  <circle cx="360" cy="470" r="5" fill="#ef6c00"/>
+  <circle cx="360" cy="520" r="5" fill="#ef6c00"/>
+
+  <!-- Wires: 12V to buck and L298N -->
+  <path d="M240 315 L300 315 L300 230 L360 230" stroke="#111827" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M240 315 L300 315 L300 470 L360 470" stroke="#111827" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="305" y="210" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#374151">12 V</text>
+  <text x="305" y="455" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#374151">12 V</text>
+
+  <!-- Buck output to 5V rail -->
+  <path d="M590 230 L700 198" stroke="#111827" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="630" y="205" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#374151">5 V</text>
+
+  <!-- 5V rail to ESP32 and relay -->
+  <path d="M790 236 L790 310" stroke="#111827" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M920 198 L1030 198 L1030 310" stroke="#111827" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="940" y="190" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#374151">5 V</text>
+
+  <!-- Ground bus -->
+  <path d="M240 365 L240 620 L1100 620" stroke="#374151" stroke-width="3" fill="none"/>
+  <path d="M360 285 L300 285 L300 620" stroke="#374151" stroke-width="3" fill="none"/>
+  <path d="M590 285 L620 285 L620 620" stroke="#374151" stroke-width="3" fill="none"/>
+  <path d="M790 420 L790 620" stroke="#374151" stroke-width="3" fill="none"/>
+  <path d="M1030 420 L1030 620" stroke="#374151" stroke-width="3" fill="none"/>
+  <path d="M360 520 L330 520 L330 620" stroke="#374151" stroke-width="3" fill="none"/>
+  <text x="660" y="645" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#374151">COMMON GROUND — connect all negatives together</text>
+
+  <!-- Notes -->
+  <rect x="50" y="660" width="1100" height="46" rx="10" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+  <text x="70" y="688" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#b71c1c">NEVER connect 12 V directly to relay VCC or ESP32 5V. If no buck converter: use a 5 V phone charger for ESP32 + relay, and connect its GND to the 12 V adapter GND.</text>
+</svg>

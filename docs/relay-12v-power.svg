@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#111827"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="820" fill="#ffffff"/>
+  <text x="600" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#111827">12 V Adapter + 5 V Relay — No Motor Driver</text>
+  <text x="600" y="68" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#4b5563">12 V runs the pump through the relay contacts. 5 V runs the ESP32 and relay coil.</text>
+
+  <!-- Panel A: control power -->
+  <rect x="40" y="90" width="1120" height="310" rx="14" fill="#f9fafb" stroke="#d1d5db" stroke-width="2"/>
+  <text x="600" y="120" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#111827">A. Control power — 12 V down to 5 V</text>
+
+  <rect x="70" y="170" width="170" height="110" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="155" y="200" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#1b5e20">12 V adapter</text>
+  <text x="155" y="222" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1b5e20">≥ 2 A</text>
+  <circle cx="240" cy="205" r="5" fill="#2e7d32"/>
+  <circle cx="240" cy="255" r="5" fill="#2e7d32"/>
+  <text x="222" y="199" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1b5e20">+</text>
+  <text x="222" y="261" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1b5e20">−</text>
+
+  <rect x="330" y="150" width="220" height="140" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="440" y="180" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#e65100">Buck 12 V → 5 V</text>
+  <text x="440" y="202" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#e65100">≥ 1 A, set to 5.0 V</text>
+  <circle cx="330" cy="205" r="5" fill="#ef6c00"/>
+  <circle cx="330" cy="255" r="5" fill="#ef6c00"/>
+  <circle cx="550" cy="205" r="5" fill="#ef6c00"/>
+  <circle cx="550" cy="255" r="5" fill="#ef6c00"/>
+
+  <rect x="640" y="150" width="190" height="130" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="735" y="182" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0d47a1">ESP32</text>
+  <text x="735" y="204" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#0d47a1">5V / VIN + GND</text>
+  <circle cx="640" cy="205" r="5" fill="#1565c0"/>
+  <circle cx="640" cy="255" r="5" fill="#1565c0"/>
+
+  <rect x="890" y="150" width="220" height="130" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="1000" y="182" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#e65100">Relay coil</text>
+  <text x="1000" y="204" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#e65100">VCC = 5 V, GND = common</text>
+  <circle cx="890" cy="205" r="5" fill="#ef6c00"/>
+  <circle cx="890" cy="255" r="5" fill="#ef6c00"/>
+
+  <path d="M240 205 L330 205" stroke="#111827" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M240 255 L330 255" stroke="#111827" stroke-width="3" fill="none"/>
+  <path d="M550 205 L640 205" stroke="#111827" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M600 205 L600 135 L850 135 L850 205 L890 205" stroke="#111827" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M550 255 L640 255" stroke="#111827" stroke-width="3" fill="none"/>
+  <path d="M620 255 L620 315 L870 315 L870 255 L890 255" stroke="#111827" stroke-width="3" fill="none"/>
+  <text x="595" y="172" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">5 V</text>
+
+  <!-- Panel B: pump power -->
+  <rect x="40" y="430" width="1120" height="300" rx="14" fill="#f9fafb" stroke="#d1d5db" stroke-width="2"/>
+  <text x="600" y="460" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#111827">B. Pump power — 12 V through the relay contacts</text>
+
+  <rect x="70" y="520" width="170" height="110" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="155" y="550" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#1b5e20">12 V adapter</text>
+  <circle cx="240" cy="555" r="5" fill="#2e7d32"/>
+  <circle cx="240" cy="605" r="5" fill="#2e7d32"/>
+  <text x="222" y="549" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1b5e20">+</text>
+  <text x="222" y="611" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1b5e20">−</text>
+
+  <rect x="320" y="542" width="36" height="26" fill="#ffffff" stroke="#374151" stroke-width="2"/>
+  <text x="338" y="560" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#374151">F</text>
+
+  <rect x="400" y="490" width="240" height="160" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="520" y="520" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#e65100">Relay contacts</text>
+  <circle cx="400" cy="555" r="5" fill="#ef6c00"/>
+  <circle cx="640" cy="555" r="5" fill="#ef6c00"/>
+  <path d="M410 555 L600 530" stroke="#374151" stroke-width="3" fill="none"/>
+  <text x="418" y="580" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#374151">COM</text>
+  <text x="600" y="580" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#374151">NO</text>
+  <text x="520" y="620" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#9ca3af">NC unused</text>
+
+  <rect x="760" y="510" width="180" height="110" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="850" y="548" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0d47a1">DC pump</text>
+  <text x="850" y="570" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#0d47a1">12 V pump</text>
+  <circle cx="760" cy="555" r="5" fill="#1565c0"/>
+  <circle cx="760" cy="605" r="5" fill="#1565c0"/>
+
+  <path d="M240 555 L320 555" stroke="#111827" stroke-width="3" fill="none"/>
+  <path d="M356 555 L400 555" stroke="#111827" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M640 555 L760 555" stroke="#111827" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M760 605 L700 605 L700 690 L240 690 L240 605" stroke="#111827" stroke-width="3" fill="none"/>
+
+  <!-- Notes -->
+  <rect x="40" y="750" width="1120" height="50" rx="10" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+  <text x="60" y="772" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#b71c1c">NEVER connect 12 V to relay VCC or ESP32 5V. Relay IN goes to GPIO26. Add a fuse in the + line and a 1N4007 diode across the pump (stripe to +).</text>
+  <text x="60" y="790" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#b71c1c">If no buck converter: use a 5 V phone charger for ESP32 + relay, and connect its GND to the 12 V adapter GND.</text>
+</svg>

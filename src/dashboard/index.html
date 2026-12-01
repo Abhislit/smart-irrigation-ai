@@ -8,38 +8,6 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="/" aria-label="Smart Irrigation dashboard">
-    <svg class="brandmark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <path d="M16 3C12 10 7 15 7 20a9 9 0 0 0 18 0c0-5-5-10-9-17Z" stroke="currentColor" stroke-width="1.7"/>
-      <path d="M11 21c1.2 2.4 3 3.5 5.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-    </svg>
-    <span>
-      <strong>Smart Irrigation</strong>
-      <small>Live field system</small>
-    </span>
-  </a>
-
-  <div class="telemetry-bar" aria-label="System connection and freshness">
-    <div class="conn" id="conn" role="status">
-      <span class="conn-pip" aria-hidden="true"></span>
-      <span class="conn-label">Server</span>
-      <strong id="connText">connecting</strong>
-    </div>
-    <div class="freshness">
-      <span>Last sensor reading</span>
-      <strong id="age">…</strong>
-      <time id="clock">…</time>
-    </div>
-    <div class="mode-control">
-      <span class="mode-label">Control mode</span>
-      <button id="modeBtn" class="mode-btn" type="button" aria-pressed="true" title="Switch between automatic and manual mode">
-        <span class="mode-text">AUTO</span>
-        <span class="mode-switch" aria-hidden="true"></span>
-      </button>
-    </div>
-  </div>
-</header>
 
 <main class="board">
   <aside class="rail panel" aria-label="AI pipeline and growing conditions">

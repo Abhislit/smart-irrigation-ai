@@ -130,8 +130,7 @@
     .closing__links .footer__col { grid-column: auto / span 4; }
   }
   @media (max-width: 640px) {
-    .nav:not(.is-open) .nav__actions { display: none; }
-    .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
+    .nav:not(.is-open) .nav__toggle { margin-left: auto; }
     .hero__c .pill { width: 100%; justify-content: center; }
   }
 </style>
@@ -147,7 +146,6 @@
       <div class="nav__item"><a class="nav__link" href="#proof">Metrics</a></div>
       <div class="nav__item"><a class="nav__link" href="#safety">Safety</a></div>
     </nav>
-    <div class="nav__actions"><a class="btn btn--primary" href="http://localhost:8001/dashboard">Open dashboard</a></div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
@@ -159,7 +157,7 @@
         <a class="pill" href="#safety"><span>Live demo</span><span class="muted">Sensor readings are simulated</span></a>
         <h1 id="hero-h">Live irrigation forecasting, 15 minutes ahead</h1>
         <p class="hero__lead">One soil probe, one pump, one ESP32. The forecast decides when to water; the device decides if it is safe.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="http://localhost:8001/dashboard">Open live dashboard</a><a class="btn btn--secondary" href="#how">See how it decides</a></div>
+        <div class="btn-row"><a class="btn btn--secondary" href="#how">See how it decides</a></div>
       </div>
       <div class="hero__window" data-visual role="img" aria-label="Live readout: soil moisture 42.2 percent, fifteen-minute forecast 41.9 percent, decision hold, pump off, device online, source simulated">
         <div class="live-window ly-piece" aria-hidden="true">

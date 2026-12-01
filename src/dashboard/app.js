@@ -1,5 +1,10 @@
 /* Live irrigation dashboard. Polls the stdlib API; no external dependencies. */
 const $ = (id) => document.getElementById(id);
+// Optional remote API. Set window.API_BASE (e.g. a tunnel URL) when this page is
+// hosted somewhere other than the Python server that owns /api/*.
+const API_BASE = (typeof window !== "undefined" && window.API_BASE)
+  ? String(window.API_BASE).replace(/\/$/, "")
+  : "";
 const STATES = ["NO_DATA", "COLLECTING", "TRAINING", "READY", "PREDICTING"];
 const CRITICAL = ["SENSOR_STALE", "SAFETY_LOCK"];
 let lastPrimary = null;
@@ -23,7 +28,7 @@ function log(message) {
 }
 
 async function get(path) {
-  const response = await fetch(path, { cache: "no-store" });
+  const response = await fetch(API_BASE + path, { cache: "no-store" });
   if (!response.ok) throw new Error(`${path} -> ${response.status}`);
   return response.json();
 }
@@ -399,7 +404,7 @@ if (modeBtn) {
     const currentMode = (modeBtn.querySelector(".mode-text") || modeBtn).textContent.trim();
     const newMode = currentMode === "AUTO" ? "MANUAL" : "AUTO";
     try {
-      const response = await fetch("/api/mode", {
+      const response = await fetch(API_BASE + "/api/mode", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ mode: newMode }),
@@ -423,7 +428,7 @@ if (burstBtn) {
     commandPending = true;
     burstBtn.disabled = true;
     try {
-      const response = await fetch("/command", {
+      const response = await fetch(API_BASE + "/command", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ duration_s: 40 }),

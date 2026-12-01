@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#111827"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1000" fill="#ffffff"/>
+  <text x="800" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#111827">Final Wiring — 12 V Adapter, Buck, 5 V Relay, ESP32, Soil Sensor, Pump</text>
+  <text x="800" y="70" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#4b5563">12 V powers the pump through the relay. 5 V powers the ESP32 and relay coil. All ground symbols are common.</text>
+
+  <!-- 12V adapter -->
+  <rect x="80" y="320" width="220" height="150" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="190" y="354" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#1b5e20">12 V adapter</text>
+  <text x="190" y="378" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1b5e20">≥ 2 A recommended</text>
+  <circle cx="300" cy="360" r="5" fill="#2e7d32"/>
+  <circle cx="300" cy="420" r="5" fill="#2e7d32"/>
+  <text x="282" y="354" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1b5e20">+</text>
+  <text x="282" y="426" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1b5e20">−</text>
+
+  <!-- Buck converter -->
+  <rect x="400" y="200" width="260" height="170" rx="12" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="530" y="234" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#e65100">Buck converter</text>
+  <text x="530" y="258" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#e65100">12 V → 5 V, ≥ 1 A</text>
+  <text x="530" y="280" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#6b7280">set output to 5.0 V first</text>
+  <circle cx="400" cy="250" r="5" fill="#ef6c00"/>
+  <circle cx="400" cy="310" r="5" fill="#ef6c00"/>
+  <circle cx="660" cy="250" r="5" fill="#ef6c00"/>
+  <circle cx="660" cy="310" r="5" fill="#ef6c00"/>
+  <text x="412" y="244" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#6b7280">IN+</text>
+  <text x="412" y="304" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#6b7280">IN−</text>
+  <text x="648" y="244" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#6b7280">OUT+</text>
+  <text x="648" y="304" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#6b7280">OUT−</text>
+
+  <!-- Relay -->
+  <rect x="900" y="200" width="300" height="260" rx="12" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="1050" y="234" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#e65100">5 V relay module</text>
+  <text x="920" y="254" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937">VCC</text>
+  <text x="920" y="294" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937">GND</text>
+  <text x="1050" y="444" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937">IN</text>
+  <circle cx="900" cy="250" r="5" fill="#ef6c00"/>
+  <circle cx="900" cy="290" r="5" fill="#ef6c00"/>
+  <circle cx="950" cy="460" r="5" fill="#ef6c00"/>
+  <text x="1180" y="354" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937">COM</text>
+  <text x="1180" y="404" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937">NO</text>
+  <circle cx="1200" cy="360" r="5" fill="#ef6c00"/>
+  <circle cx="1200" cy="410" r="5" fill="#ef6c00"/>
+  <path d="M905 360 L1180 340" stroke="#374151" stroke-width="3" fill="none"/>
+  <text x="1050" y="432" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#9ca3af">NC unused</text>
+
+  <!-- ESP32 -->
+  <rect x="760" y="560" width="300" height="300" rx="12" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="910" y="594" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#0d47a1">ESP32</text>
+  <text x="780" y="604" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#0d47a1">5V / VIN</text>
+  <text x="780" y="654" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#0d47a1">GND</text>
+  <text x="780" y="704" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#0d47a1">3V3</text>
+  <text x="780" y="754" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#0d47a1">GPIO34</text>
+  <text x="950" y="584" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#0d47a1">GPIO26</text>
+  <circle cx="760" cy="600" r="5" fill="#1565c0"/>
+  <circle cx="760" cy="650" r="5" fill="#1565c0"/>
+  <circle cx="760" cy="700" r="5" fill="#1565c0"/>
+  <circle cx="760" cy="750" r="5" fill="#1565c0"/>
+  <circle cx="950" cy="560" r="5" fill="#1565c0"/>
+
+  <!-- Soil sensor -->
+  <rect x="360" y="600" width="260" height="220" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="490" y="634" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1b5e20">Soil moisture sensor</text>
+  <text x="380" y="654" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937">VCC</text>
+  <text x="380" y="704" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937">GND</text>
+  <text x="380" y="754" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1f2937">AOUT</text>
+  <text x="380" y="804" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#9ca3af">DOUT</text>
+  <circle cx="620" cy="640" r="5" fill="#2e7d32"/>
+  <circle cx="620" cy="690" r="5" fill="#2e7d32"/>
+  <circle cx="620" cy="740" r="5" fill="#2e7d32"/>
+  <circle cx="620" cy="790" r="5" fill="#9ca3af"/>
+  <text x="632" y="812" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#9ca3af">not used</text>
+
+  <!-- Pump -->
+  <rect x="1300" y="600" width="220" height="160" rx="12" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="1410" y="634" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0d47a1">12 V submersible</text>
+  <text x="1410" y="656" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0d47a1">pump</text>
+  <circle cx="1300" cy="640" r="5" fill="#1565c0"/>
+  <circle cx="1300" cy="690" r="5" fill="#1565c0"/>
+  <text x="1282" y="634" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#0d47a1">+</text>
+  <text x="1282" y="696" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#0d47a1">−</text>
+
+  <!-- 12V+ to buck -->
+  <path d="M300 360 L330 360 L330 250 L400 250" stroke="#111827" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="338" y="242" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">12 V+</text>
+
+  <!-- 12V- to buck -->
+  <path d="M300 420 L340 420 L340 310 L400 310" stroke="#374151" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 12V+ to relay COM through fuse -->
+  <path d="M330 360 L330 140 L700 140" stroke="#111827" stroke-width="3" fill="none"/>
+  <rect x="700" y="128" width="50" height="24" fill="#ffffff" stroke="#374151" stroke-width="2"/>
+  <text x="725" y="145" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">FUSE</text>
+  <path d="M750 140 L1250 140 L1250 360 L1200 360" stroke="#111827" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="880" y="130" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">12 V+ through fuse to COM</text>
+
+  <!-- Buck 5V to ESP32 -->
+  <path d="M660 250 L700 250 L700 600 L760 600" stroke="#111827" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="708" y="590" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">5 V</text>
+
+  <!-- Buck 5V to relay VCC -->
+  <path d="M700 250 L700 220 L880 220 L880 250 L900 250" stroke="#111827" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="800" y="212" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">5 V</text>
+
+  <!-- Buck OUT- ground symbol -->
+  <path d="M660 310 L690 310 L690 340" stroke="#374151" stroke-width="3" fill="none"/>
+  <path d="M675 340 H705 M680 346 H700 M685 352 H695" stroke="#374151" stroke-width="3" fill="none"/>
+
+  <!-- Adapter negative ground symbol -->
+  <path d="M340 420 L340 440" stroke="#374151" stroke-width="3" fill="none"/>
+  <path d="M325 440 H355 M330 446 H350 M335 452 H345" stroke="#374151" stroke-width="3" fill="none"/>
+
+  <!-- Relay GND ground symbol -->
+  <path d="M900 290 L870 290 L870 320" stroke="#374151" stroke-width="3" fill="none"/>
+  <path d="M855 320 H885 M860 326 H880 M865 332 H875" stroke="#374151" stroke-width="3" fill="none"/>
+
+  <!-- ESP32 GND to ground symbol -->
+  <path d="M760 650 L730 650 L730 680" stroke="#374151" stroke-width="3" fill="none"/>
+  <path d="M715 680 H745 M720 686 H740 M725 692 H735" stroke="#374151" stroke-width="3" fill="none"/>
+
+  <!-- Pump negative ground symbol -->
+  <path d="M1300 690 L1270 690 L1270 720" stroke="#374151" stroke-width="3" fill="none"/>
+  <path d="M1255 720 H1285 M1260 726 H1280 M1265 732 H1275" stroke="#374151" stroke-width="3" fill="none"/>
+
+  <!-- Relay NO to pump + -->
+  <path d="M1200 410 L1250 410 L1250 640 L1300 640" stroke="#111827" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="1260" y="620" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">switched 12 V+</text>
+
+  <!-- GPIO26 to relay IN -->
+  <path d="M950 560 L950 460" stroke="#111827" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="958" y="512" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">GPIO26</text>
+
+  <!-- Soil VCC to 3V3 -->
+  <path d="M620 640 L725 640 L725 700 L760 700" stroke="#111827" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="628" y="632" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">3V3</text>
+
+  <!-- Soil GND to ESP32 GND -->
+  <path d="M620 690 L720 690 L720 650 L760 650" stroke="#374151" stroke-width="3" fill="none"/>
+  <text x="628" y="682" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">GND</text>
+
+  <!-- Soil AOUT to GPIO34 -->
+  <path d="M620 740 L760 750" stroke="#111827" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="628" y="732" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#374151">AOUT</text>
+
+  <!-- Notes -->
+  <rect x="80" y="880" width="1440" height="100" rx="12" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+  <text x="100" y="906" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#7a5b00">Connection summary</text>
+  <text x="100" y="930" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4b3b00">1. 12V+ → buck IN+ and fuse → relay COM. 2. 12V− → buck IN− and common ground. 3. Buck OUT+ (5V) → ESP32 5V/VIN and relay VCC.</text>
+  <text x="100" y="952" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4b3b00">4. Relay NO → pump +. Pump − → common ground. 5. GPIO26 → relay IN. 6. Sensor VCC→3V3, GND→GND, AOUT→GPIO34, DOUT unused.</text>
+  <text x="100" y="974" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#b71c1c">Set buck to 5.0 V before connecting. Never connect 12 V to relay VCC or ESP32 5V. Add a 1N4007 across the pump (stripe to +).</text>
+</svg>
