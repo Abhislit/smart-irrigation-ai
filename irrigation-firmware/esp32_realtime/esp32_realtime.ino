@@ -16,7 +16,7 @@
 #include <WiFi.h>
 #include <HTTPClient.h>
 
-const char *WIFI_SSID = "A";
+const char *WIFI_SSID = "Tenda_F";
 const char *WIFI_PASS = "12345678";
 // Set this to the laptop's LAN IP and the port the server is actually running on.
 // The server prints the exact value to paste at startup.
