@@ -158,6 +158,7 @@ irrigation-firmware/         Arduino IDE folder (same main sketch + hardware tes
 models/forecast.joblib       trained bundle, retrained after filtering irrigation windows
 data/irrigation.db           runtime readings (generated, not committed)
 docs/superpowers/            approved design spec and implementation plan
+docs/WIRING.md               power, ground, pin and symptom checklist
 ```
 
 Old classifier files (`src/train.py`, `src/api.py`, `firmware/esp32_irrigation.ino`, `reports/`) remain for reference. That project used the synthetic Kaggle dataset, which has **no timestamp** and therefore cannot train a `t+15` regressor; its 99 % accuracy measured the data generator, not field skill. It is not part of the live system.
