@@ -4,17 +4,37 @@
 // laptop running src/server.py. By default use the same origin (works when the
 // page is served by the Python server itself). To point a hosted page at a
 // laptop, add ?api=https://<your-tunnel-url> once; it is saved in localStorage
-// and reused on later visits. Set ?api= (empty) to reset to same-origin.
+// and reused on later visits. Set ?api= (empty) to stay on same-origin.
 (function () {
   var params = new URLSearchParams(window.location.search);
   var fromUrl = params.get("api");
-  var saved = null;
-  try { saved = window.localStorage.getItem("irrigation_api"); } catch (e) {}
 
-  // Fallback kept in sync with the active quick tunnel. Override with ?api=.
-  var fallback = "https://fun-arabia-truly-last.trycloudflare.com";
-  var base = fromUrl !== null ? fromUrl : (saved || fallback);
+  var KEY = "irrigation_api";
+  var MODE_KEY = "irrigation_api_mode"; // "custom" | "same" | unset
+  // Fallback kept in sync with the active quick tunnel. Used only until the
+  // visitor makes an explicit choice with ?api=.
+  var FALLBACK = "https://fun-arabia-truly-last.trycloudflare.com";
+
+  var mode = null;
+  var saved = "";
+  try {
+    mode = window.localStorage.getItem(MODE_KEY);
+    saved = window.localStorage.getItem(KEY) || "";
+  } catch (e) {}
+
+  if (fromUrl !== null) {
+    mode = fromUrl === "" ? "same" : "custom";
+    saved = fromUrl;
+    try {
+      window.localStorage.setItem(MODE_KEY, mode);
+      window.localStorage.setItem(KEY, saved);
+    } catch (e) {}
+  }
+
+  var base;
+  if (mode === "same") base = "";
+  else if (mode === "custom") base = saved;
+  else base = FALLBACK;
+
   window.API_BASE = String(base).replace(/\/$/, "");
-
-  try { window.localStorage.setItem("irrigation_api", window.API_BASE); } catch (e) {}
 })();

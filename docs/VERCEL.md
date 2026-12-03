@@ -27,9 +27,12 @@ https://<your-vercel-app>.vercel.app/?api=https://<tunnel>.trycloudflare.com
 ```
 
 The value is stored in `localStorage` and reused on later visits. Use `?api=`
-(empty) to reset to same-origin. A quick Cloudflare tunnel URL changes when the
-tunnel restarts, so visit with `?api=` again after restarting it. For a stable
-URL, set up a named Cloudflare tunnel instead.
+(empty) to choose same-origin; that choice is also remembered until a new
+`?api=<url>` is supplied. A quick Cloudflare tunnel URL changes when the tunnel
+restarts, so visit with `?api=` again after restarting it. The fallback URL in
+`site/config.js` is only used for first-time visitors who have not chosen an
+API explicitly, so updating it on deploy does not override a saved choice. For
+a stable URL, set up a named Cloudflare tunnel instead.
 
 The Python server sends permissive CORS headers and answers `OPTIONS`, so
 cross-origin requests from Vercel work.
