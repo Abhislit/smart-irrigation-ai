@@ -11,7 +11,8 @@ No cloud account, no GPU, no API key, no frontend dependencies or CDN.
 Dependencies are already in `./.deps`; `run.sh` only puts that folder on `PYTHONPATH` (this machine has no `python3-venv`).
 
 ```sh
-./run.sh -m unittest discover -s src -p test_project.py   # 40 tests
+./run.sh -m unittest discover -s src -p test_project.py   # tests
+scripts/check_live.sh                                     # server + ESP32 + tunnel check
 ./run.sh src/server.py                                     # http://localhost:8000
 PORT=8001 ./run.sh src/server.py                            # if port 8000 is in use
 ```
