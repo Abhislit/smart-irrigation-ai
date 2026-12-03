@@ -294,6 +294,7 @@ class FirmwareTest(unittest.TestCase):
             "PUMP_OFF_ABOVE   = 40.0",
             "SENSOR_FAULT_GUARD = false",
             "return true;  // no minimum gap",
+            "WiFi.reconnect()",
         ):
             self.assertIn(token, source)
 

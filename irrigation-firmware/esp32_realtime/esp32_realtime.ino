@@ -136,7 +136,12 @@ void setup() {
   WiFi.begin(WIFI_SSID, WIFI_PASS);
   unsigned long t = millis();
   while (WiFi.status() != WL_CONNECTED && millis() - t < 15000) delay(200);
-  Serial.println(WiFi.status() == WL_CONNECTED ? "wifi ok" : "wifi FAILED - fallback active");
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.print("wifi ok ");
+    Serial.println(WiFi.localIP());
+  } else {
+    Serial.println("wifi FAILED - local auto keeps running");
+  }
 }
 
 void loop() {
@@ -145,6 +150,15 @@ void loop() {
   // A locally started pump runs until the soil reads wet.
   if (pumpOn && pumpStopAt && millis() - pumpStart > MAX_BURST_MS) setPump(false);
   if (pumpOn && pumpStopAt && millis() >= pumpStopAt) setPump(false);
+
+  // Keep retrying a dropped or initially missing WiFi network. Local auto
+  // already runs offline, so this never blocks watering.
+  static unsigned long nextWifiRetry = 0;
+  if (WiFi.status() != WL_CONNECTED && millis() >= nextWifiRetry) {
+    nextWifiRetry = millis() + 30000;
+    WiFi.reconnect();
+    Serial.printf("wifi retry (status=%d)\n", WiFi.status());
+  }
 
   if (Serial.available()) {  // demo override: o = ON, f = OFF, a = toggle auto
     char c = Serial.read();
