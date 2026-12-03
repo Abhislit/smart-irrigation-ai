@@ -4,7 +4,10 @@ Run: ./run.sh -m unittest discover -s src -p test_project.py
 """
 import os
 import sqlite3
+import threading
+import urllib.request
 from datetime import datetime, timedelta
+from http.server import ThreadingHTTPServer
 import tempfile
 import unittest
 
@@ -242,6 +245,37 @@ class DecisionTest(unittest.TestCase):
 
     def test_safety_lock_blocks_automatic_command(self):
         self.assertEqual(decide(20.0, 31.0, 90.0, safety_lock=True)["action"], "HOLD")
+
+
+class HttpTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import server
+
+        server.Handler.log_message = lambda *args, **kwargs: None
+        cls.httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+        cls.thread = threading.Thread(target=cls.httpd.serve_forever, daemon=True)
+        cls.thread.start()
+        cls.base = "http://127.0.0.1:%d" % cls.httpd.server_address[1]
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.httpd.shutdown()
+        cls.httpd.server_close()
+        cls.thread.join(timeout=2)
+
+    def test_get_sends_cors_headers(self):
+        with urllib.request.urlopen(self.base + "/api/health", timeout=5) as resp:
+            self.assertEqual(resp.status, 200)
+            self.assertEqual(resp.headers["Access-Control-Allow-Origin"], "*")
+            self.assertEqual(resp.headers["Access-Control-Allow-Methods"], "GET, POST, OPTIONS")
+
+    def test_options_preflight(self):
+        request = urllib.request.Request(self.base + "/api/mode", method="OPTIONS")
+        with urllib.request.urlopen(request, timeout=5) as resp:
+            self.assertEqual(resp.status, 204)
+            self.assertEqual(resp.headers["Access-Control-Allow-Origin"], "*")
+            self.assertEqual(resp.read(), b"")
 
 
 class FirmwareTest(unittest.TestCase):
