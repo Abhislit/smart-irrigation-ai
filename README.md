@@ -13,6 +13,7 @@ Dependencies are already in `./.deps`; `run.sh` only puts that folder on `PYTHON
 ```sh
 ./run.sh -m unittest discover -s src -p test_project.py   # tests
 scripts/check_live.sh                                     # server + ESP32 + tunnel check
+scripts/flash.sh                                          # compile + upload to /dev/ttyUSB0
 ./run.sh src/server.py                                     # http://localhost:8000
 PORT=8001 ./run.sh src/server.py                            # if port 8000 is in use
 ```
