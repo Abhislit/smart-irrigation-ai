@@ -248,16 +248,32 @@ class FirmwareTest(unittest.TestCase):
     def test_firmware_contains_local_safety_limits(self):
         from pathlib import Path
 
-        sketch = Path(__file__).resolve().parent.parent / "firmware" / "esp32_realtime.ino"
+        root = Path(__file__).resolve().parent.parent
+        sketch = root / "firmware" / "esp32_realtime.ino"
         source = sketch.read_text()
         for token in (
             "MAX_BURST_MS = 60000",
-            "MIN_GAP_MS = 45UL * 60000UL",
             "pumpStopAt",
             "lastCommandId",
             "duration_s > 60",
+            "PUMP_ON_BELOW    = 30.0",
+            "PUMP_OFF_ABOVE   = 40.0",
+            "SENSOR_FAULT_GUARD = false",
+            "return true;  // no minimum gap",
         ):
             self.assertIn(token, source)
+
+        # The old 45-minute lockout and pulsed sensor power must stay gone.
+        for removed in ("MIN_GAP_MS", "PIN_SM_PWR", "45UL * 60000UL"):
+            self.assertNotIn(removed, source)
+
+    def test_ide_sketch_matches_tested_firmware_copy(self):
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parent.parent
+        tested = (root / "firmware" / "esp32_realtime.ino").read_text()
+        ide = (root / "irrigation-firmware" / "esp32_realtime" / "esp32_realtime.ino").read_text()
+        self.assertEqual(ide, tested)
 
 
 class EndToEndTest(unittest.TestCase):

@@ -24,17 +24,17 @@ curl -X POST localhost:8000/api/train
 
 ### Connect the ESP32
 
-The ESP32 sketch is `firmware/esp32_realtime.ino`. Before flashing, set:
+The ESP32 sketch is `firmware/esp32_realtime.ino` (also kept in the Arduino IDE-friendly folder `irrigation-firmware/esp32_realtime/`; both copies are identical). Before flashing, set:
 
 - `WIFI_SSID`, `WIFI_PASS` — the same WiFi the laptop is on;
-- `API_BASE` — `http://<laptop-LAN-IP>:<port>`. The server prints the exact line to paste when it starts, for example `ESP32: set API_BASE = "http://192.168.1.12:8001"`.
+- `API_BASE` — `http://<laptop-LAN-IP>:<port>`. The server prints the exact line to paste when it starts, for example `ESP32: set API_BASE = "http://192.168.1.12:8000"`.
 
 Laptop and ESP32 must be on the same network. The laptop firewall must allow inbound TCP on that port. The sketch samples every 2 s and posts to `/ingest` at that rate; the server keeps one row per minute so the model's 15-row horizon still means 15 minutes. It polls `/command` on every post.
 
 Confirm data is arriving:
 
 ```sh
-curl -s localhost:8001/api/state | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['latest']['source'], d['latest']['ts'], d['state']['age_minutes'])"
+curl -s localhost:8000/api/state | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['latest']['source'], d['latest']['ts'], d['state']['age_minutes'])"
 ```
 
 `source` must read `esp32` and `age_minutes` should stay under 2. If it still reads `simulated`, no ingest reached the server — check the firmware's `API_BASE`, the port, and the firewall. Wiring, ADC calibration notes and the four hardware cautions are at the top of the sketch.
@@ -127,13 +127,15 @@ The largest feature importance is humidity, which is API-sourced rather than mea
 
 From `firmware/esp32_realtime.ino`:
 
-- maximum 60 s burst,
-- minimum 45 min gap between bursts,
-- 5–95 % moisture sanity cutoff,
-- after 3 failed server contacts, a local 30 s fallback if soil is under 20 %,
+- **local auto runs without WiFi:** pump ON below 30 % moisture, OFF at 40 % (hysteresis), no burst timer and no 45-minute lockout;
+- server-issued bursts are capped at 60 s and may not start while the pump is already on or the soil is already wet;
+- the probe is powered directly from `3V3` — there is no GPIO-switched sensor power pin;
+- `SENSOR_FAULT_GUARD` is off, so `raw = 4095` (air/ceiling) still turns the pump ON;
 - each command id drives the pump once and is acknowledged on the next ingest.
 
-The server can *recommend* a burst; it cannot make the pump ignore these rules. If the laptop dies, the plant still gets watered and the pump never runs unattended.
+The server can *recommend* a burst (its forecast still has a 45-minute hold), but it cannot override the local moisture rule. If the laptop dies, the plant still gets watered and a server command never runs unattended.
+
+To change the local thresholds, edit `PUMP_ON_BELOW` / `PUMP_OFF_ABOVE` in the sketch. On the serial monitor, `o` forces the pump ON, `f` forces it OFF, and `a` toggles local auto.
 
 ---
 
@@ -148,8 +150,9 @@ src/state.py                 visible state machine and warning pills
 src/weather.py               Open-Meteo fetch with 15 min cache and stale fallback
 src/store.py / simulator.py  SQLite readings and 14-day water-balance backfill
 src/dashboard/               static HTML/CSS/JS dashboard, no external assets
-src/test_project.py          23 tests including an end-to-end pipeline test
+src/test_project.py          tests including an end-to-end pipeline test
 firmware/esp32_realtime.ino  probe, ingest, one-shot command, local safety
+irrigation-firmware/         Arduino IDE folder (same main sketch + hardware tests)
 models/forecast.joblib       trained bundle, retrained after filtering irrigation windows
 data/irrigation.db           runtime readings (generated, not committed)
 docs/superpowers/            approved design spec and implementation plan

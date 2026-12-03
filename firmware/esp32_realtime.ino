@@ -6,7 +6,7 @@
  * ingest. All pump safety is enforced here, never in Python.
  *
  * Wiring (L298N module)
- *   probe VCC -> 3V3 (steady power; GPIO25 is pulsed and may not settle in 400 ms)
+ *   probe VCC -> 3V3 (direct, steady power — no GPIO switching)
  *   probe AOUT -> GPIO34 (ADC1, 3.3 V max — never use VIN/5 V here)
  *   probe GND -> ESP32 GND
  *   L298N IN1 -> GPIO26, IN2 -> GND, ENA jumper fitted
@@ -16,22 +16,33 @@
 #include <WiFi.h>
 #include <HTTPClient.h>
 
-const char *WIFI_SSID = "YOUR_WIFI";
-const char *WIFI_PASS = "YOUR_PASSWORD";
+const char *WIFI_SSID = "Tenda_F";
+const char *WIFI_PASS = "12345678";
 // Set this to the laptop's LAN IP and the port the server is actually running on.
 // The server prints the exact value to paste at startup.
-const char *API_BASE = "http://192.168.1.12:8001";
+const char *API_BASE = "http://192.168.1.12:8000";
 
 const int PIN_SM = 34;
-const int PIN_SM_PWR = 25;
 const int PIN_PUMP = 26;
 
 const float ADC_DRY = 2900;  // raw in dry air - calibrate for your probe
 const float ADC_WET = 1200;  // raw in a cup of water - calibrate
+// Air must turn the pump ON, even at the ADC ceiling, so this guard is off.
+// Set to true if you want a floating/unplugged probe to stop the pump.
+const bool  SENSOR_FAULT_GUARD = false;
+const float SENSOR_FAULT_RAW = 4000;  // used only when the guard is true
 
 const unsigned long SAMPLE_MS = 2000;
-const unsigned long MAX_BURST_MS = 60000;
-const unsigned long MIN_GAP_MS = 45UL * 60000UL;
+const unsigned long MAX_BURST_MS = 60000;   // applies to server-issued commands only
+
+// --- Local auto-watering -------------------------------------------------
+// Simple switch: dry soil turns the pump ON and leaves it on. When the probe
+// reads wet, the pump turns OFF. No burst timer, no 45 minute lockout.
+// Hysteresis (ON below 30 %, OFF at 40 %) stops it flicking on and off when
+// the reading sits right at the threshold.
+bool  LOCAL_AUTO       = true;   // false = server commands only ('a' on serial toggles)
+const float PUMP_ON_BELOW    = 30.0;   // pump ON when moisture is BELOW this
+const float PUMP_OFF_ABOVE   = 40.0;   // pump OFF when moisture reaches this
 
 bool pumpOn = false;
 bool everIrrigated = false;
@@ -40,18 +51,19 @@ unsigned long pumpStopAt = 0;
 unsigned long lastIrrigation = 0;
 int fails = 0;
 String lastCommandId = "";
+float lastRaw = 0;   // average raw ADC, for wiring checks
 
 float readMoisture() {
-  digitalWrite(PIN_SM_PWR, HIGH);
+  // Probe VCC is wired straight to 3V3, so it is always powered. No pin to
+  // switch, no warm-up needed beyond the settle delay below.
   delay(400);
   long sum = 0;
   for (int i = 0; i < 16; i++) {
     sum += analogRead(PIN_SM);
     delay(10);
   }
-  digitalWrite(PIN_SM_PWR, LOW);
-  float raw = sum / 16.0;
-  return constrain((ADC_DRY - raw) * 100.0 / (ADC_DRY - ADC_WET), 0.0, 100.0);
+  lastRaw = sum / 16.0;
+  return constrain((ADC_DRY - lastRaw) * 100.0 / (ADC_DRY - ADC_WET), 0.0, 100.0);
 }
 
 void setPump(bool on) {
@@ -67,7 +79,7 @@ void setPump(bool on) {
 }
 
 bool gapElapsed() {
-  return !everIrrigated || (millis() - lastIrrigation > MIN_GAP_MS);
+  return true;  // no minimum gap: the pump runs until the soil is wet
 }
 
 bool postReading(float sm) {
@@ -108,7 +120,7 @@ void pollCommand(float sm) {
 
   int duration_s = jsonInt(resp, "\"duration_s\"");
   if (duration_s > 60 || duration_s <= 0) return;  // never trust a long burst
-  if (pumpOn || !gapElapsed() || sm < 5.0 || sm > 95.0) return;
+  if (pumpOn || sm >= PUMP_OFF_ABOVE) return;  // already watering, or soil is wet
 
   lastCommandId = id;  // acknowledged by the next ingest
   setPump(true);
@@ -118,9 +130,7 @@ void pollCommand(float sm) {
 
 void setup() {
   Serial.begin(115200);
-  pinMode(PIN_SM_PWR, OUTPUT);
   pinMode(PIN_PUMP, OUTPUT);
-  digitalWrite(PIN_SM_PWR, LOW);
   digitalWrite(PIN_PUMP, LOW);
 
   WiFi.begin(WIFI_SSID, WIFI_PASS);
@@ -131,13 +141,19 @@ void setup() {
 
 void loop() {
   // safety runs every loop, outside the sampling branch
-  if (pumpOn && millis() - pumpStart > MAX_BURST_MS) setPump(false);
+  // MAX_BURST_MS only limits server-issued commands (pumpStopAt != 0).
+  // A locally started pump runs until the soil reads wet.
+  if (pumpOn && pumpStopAt && millis() - pumpStart > MAX_BURST_MS) setPump(false);
   if (pumpOn && pumpStopAt && millis() >= pumpStopAt) setPump(false);
 
-  if (Serial.available()) {  // demo override: o = ON, f = OFF
+  if (Serial.available()) {  // demo override: o = ON, f = OFF, a = toggle auto
     char c = Serial.read();
     if (c == 'o') setPump(true);
     if (c == 'f') setPump(false);
+    if (c == 'a') {
+      LOCAL_AUTO = !LOCAL_AUTO;
+      Serial.printf("LOCAL_AUTO=%d\n", LOCAL_AUTO);
+    }
   }
 
   static unsigned long nextSample = 0;
@@ -148,16 +164,32 @@ void loop() {
   nextSample = millis() + SAMPLE_MS;
 
   float sm = readMoisture();
+
+  // Local rule: dry soil turns the pump ON and leaves it on. When the probe
+  // reads wet again, the pump turns OFF. Runs before the network check, so it
+  // works with no server and no WiFi.
+  bool sensorOk = !SENSOR_FAULT_GUARD || lastRaw < SENSOR_FAULT_RAW;
+
+  if (LOCAL_AUTO && !sensorOk && pumpOn) {
+    setPump(false);
+    Serial.println("sensor fault (AOUT floating) -> pump OFF");
+  } else if (LOCAL_AUTO && sensorOk && !pumpOn && sm < PUMP_ON_BELOW) {
+    setPump(true);
+    Serial.printf("dry %.1f%% (raw %.0f) < %.0f%% -> pump ON\n",
+                  sm, lastRaw, PUMP_ON_BELOW);
+  } else if (LOCAL_AUTO && pumpOn && !pumpStopAt && sm >= PUMP_OFF_ABOVE) {
+    setPump(false);
+    Serial.printf("wet %.1f%% (raw %.0f) >= %.0f%% -> pump OFF\n",
+                  sm, lastRaw, PUMP_OFF_ABOVE);
+  }
+
   bool ok = WiFi.status() == WL_CONNECTED && postReading(sm);
   if (ok) {
     fails = 0;
     pollCommand(sm);
-  } else if (++fails >= 30) {  // ~75 s of failed posts, not 7 s
-    fails = 0;
-    if (!pumpOn && sm < 20.0 && gapElapsed()) {
-      setPump(true);
-      pumpStopAt = millis() + 30000;
-    }
+  } else {
+    ++fails;   // offline: the local rule above keeps working on its own
   }
-  Serial.printf("sm=%.1f%% pump=%d acks=%s\n", sm, pumpOn, lastCommandId.c_str());
+  Serial.printf("sm=%.1f%% raw=%.0f pump=%d auto=%d acks=%s\n",
+                sm, lastRaw, pumpOn, LOCAL_AUTO, lastCommandId.c_str());
 }
