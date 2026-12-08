@@ -223,7 +223,11 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(200, {"ok": True, "ts": row["ts"]})
 
         if path == "/command":
-            duration = min(60, max(1, int(body.get("duration_s", 40))))
+            try:
+                duration = int(body.get("duration_s", 40))
+            except (TypeError, ValueError):
+                return self._json(400, {"error": "duration_s must be an integer"})
+            duration = min(60, max(1, duration))
             snap = snapshot()
             if snap["state"]["primary"] in ("NO_DATA", "COLLECTING", "TRAINING"):
                 return self._json(409, {"error": "model not ready"})

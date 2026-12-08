@@ -313,6 +313,11 @@ class HttpTest(unittest.TestCase):
             "/api/mode", {"mode": "BANANA"}, 400, "mode must be AUTO or MANUAL"
         )
 
+    def test_command_rejects_non_numeric_duration(self):
+        self._assert_http_error(
+            "/command", {"duration_s": "soon"}, 400, "duration_s must be an integer"
+        )
+
 
 class FirmwareTest(unittest.TestCase):
     def test_firmware_contains_local_safety_limits(self):
