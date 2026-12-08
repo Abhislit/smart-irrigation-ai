@@ -96,11 +96,29 @@ bool postReading(float sm) {
   return code == 200;
 }
 
-int jsonInt(const String &s, const char *key) {
+int valueStart(const String &s, const char *key) {
   int i = s.indexOf(key);
+  if (i < 0) return -1;
+  i = s.indexOf(':', i + (int)strlen(key));
+  if (i < 0) return -1;
+  i++;
+  while (i < (int)s.length() && (s[i] == ' ' || s[i] == '\t' || s[i] == '\n' || s[i] == '\r')) i++;
+  return i;
+}
+
+String jsonString(const String &s, const char *key) {
+  int i = valueStart(s, key);
+  if (i < 0 || s[i] != '"') return "";
+  int end = s.indexOf('"', i + 1);
+  return end < 0 ? "" : s.substring(i + 1, end);
+}
+
+long jsonInt(const String &s, const char *key) {
+  int i = valueStart(s, key);
   if (i < 0) return 0;
-  i = s.indexOf(':', i) + 1;
-  return s.substring(i, s.indexOf(',', i) > 0 ? s.indexOf(',', i) : s.indexOf('}', i)).toInt();
+  int end = i;
+  while (end < (int)s.length() && s[end] != ',' && s[end] != '}' && s[end] != ']' && s[end] != ' ') end++;
+  return s.substring(i, end).toInt();
 }
 
 void pollCommand(float sm) {
@@ -112,13 +130,10 @@ void pollCommand(float sm) {
   http.end();
   if (!resp.length()) return;
 
-  int i = resp.indexOf("\"id\": \"");
-  if (i < 0) return;
-  i += 7;
-  String id = resp.substring(i, resp.indexOf('"', i));
+  String id = jsonString(resp, "\"id\"");
   if (id.length() == 0 || id == lastCommandId) return;
 
-  int duration_s = jsonInt(resp, "\"duration_s\"");
+  int duration_s = (int)jsonInt(resp, "\"duration_s\"");
   if (duration_s > 60 || duration_s <= 0) return;  // never trust a long burst
   if (pumpOn || sm >= PUMP_OFF_ABOVE) return;  // already watering, or soil is wet
 
