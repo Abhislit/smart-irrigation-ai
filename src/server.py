@@ -194,6 +194,12 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(400, {"error": str(exc)})
 
         if path == "/ingest":
+            try:
+                moisture = float(body["moisture"])
+            except (KeyError, TypeError, ValueError):
+                return self._json(400, {"error": "moisture must be a number"})
+            if not 0.0 <= moisture <= 100.0:
+                return self._json(400, {"error": "moisture must be between 0 and 100"})
             with LOCK:
                 rows = read_window(str(DB_PATH), 120)
                 weather = current_weather()
@@ -206,7 +212,7 @@ class Handler(BaseHTTPRequestHandler):
                 row = {
                     # one stored row per minute keeps the 15-row model horizon at 15 minutes
                     "ts": ts.replace(second=0, microsecond=0).isoformat(timespec="seconds"),
-                    "moisture": float(body["moisture"]),
+                    "moisture": moisture,
                     "temp": weather["temperature"],
                     "humidity": weather["humidity"],
                     "pump": int(bool(body.get("pump_state", 0))),
@@ -231,7 +237,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(200, PENDING)
 
         if path == "/api/mode":
-            MODE = "AUTO" if body.get("mode") == "AUTO" else "MANUAL"
+            mode = body.get("mode")
+            if mode not in ("AUTO", "MANUAL"):
+                return self._json(400, {"error": "mode must be AUTO or MANUAL"})
+            MODE = mode
             return self._json(200, {"mode": MODE})
 
         if path == "/api/train":

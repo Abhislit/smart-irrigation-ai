@@ -2,9 +2,11 @@
 
 Run: ./run.sh -m unittest discover -s src -p test_project.py
 """
+import json
 import os
 import sqlite3
 import threading
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta
 from http.server import ThreadingHTTPServer
@@ -276,6 +278,40 @@ class HttpTest(unittest.TestCase):
             self.assertEqual(resp.status, 204)
             self.assertEqual(resp.headers["Access-Control-Allow-Origin"], "*")
             self.assertEqual(resp.read(), b"")
+
+    def _post(self, path, payload):
+        request = urllib.request.Request(
+            self.base + path,
+            data=json.dumps(payload).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        return urllib.request.urlopen(request, timeout=5)
+
+    def _assert_http_error(self, path, payload, code, message):
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self._post(path, payload)
+        error = ctx.exception
+        try:
+            self.assertEqual(error.code, code)
+            self.assertEqual(json.loads(error.read())["error"], message)
+        finally:
+            error.close()
+
+    def test_ingest_rejects_missing_moisture(self):
+        self._assert_http_error(
+            "/ingest", {}, 400, "moisture must be a number"
+        )
+
+    def test_ingest_rejects_out_of_range_moisture(self):
+        self._assert_http_error(
+            "/ingest", {"moisture": 150}, 400, "moisture must be between 0 and 100"
+        )
+
+    def test_mode_rejects_unknown_value(self):
+        self._assert_http_error(
+            "/api/mode", {"mode": "BANANA"}, 400, "mode must be AUTO or MANUAL"
+        )
 
 
 class FirmwareTest(unittest.TestCase):
