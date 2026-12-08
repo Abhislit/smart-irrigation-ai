@@ -14,12 +14,13 @@ Dependencies are already in `./.deps`; `run.sh` only puts that folder on `PYTHON
 ./run.sh -m unittest discover -s src -p test_project.py   # tests
 scripts/check_live.sh                                     # server + ESP32 + tunnel check
 scripts/flash.sh                                          # compile + upload to /dev/ttyUSB0
+scripts/serial.sh                                         # serial monitor at 115200 baud
 ./run.sh src/server.py                                     # http://localhost:8000
 PORT=8001 ./run.sh src/server.py                            # if port 8000 is in use
 ```
 
-Shortcuts: `make test`, `make serve`, `make check`, `make flash` (override with
-`PORT=8001` or `SERIAL=/dev/ttyUSB1`).
+Shortcuts: `make test`, `make serve`, `make check`, `make flash`, `make monitor`
+(override with `PORT=8001` or `SERIAL=/dev/ttyUSB1`).
 
 On first start the server creates `data/irrigation.db` and backfills 14 days of per-minute simulated history ending at the current minute. **Those backfill rows are simulated and are what the dashboard shows until the ESP32 starts posting.** The dashboard is at `http://localhost:8000/`. To retrain from the current database:
 
