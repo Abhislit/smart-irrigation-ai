@@ -52,6 +52,7 @@ unsigned long lastIrrigation = 0;
 int fails = 0;
 String lastCommandId = "";
 float lastRaw = 0;   // average raw ADC, for wiring checks
+float lastMoisture = 0;  // last computed moisture %, for serial status
 
 float readMoisture() {
   // Probe VCC is wired straight to 3V3, so it is always powered. No pin to
@@ -143,6 +144,13 @@ void pollCommand(float sm) {
   Serial.printf("command %s -> %d s burst\n", id.c_str(), duration_s);
 }
 
+void printStatus() {
+  String ip = WiFi.localIP().toString();
+  Serial.printf("status: sm=%.1f%% raw=%.0f pump=%d auto=%d fails=%d wifi=%d ip=%s acks=%s\n",
+                lastMoisture, lastRaw, pumpOn, LOCAL_AUTO, fails,
+                WiFi.status(), ip.c_str(), lastCommandId.c_str());
+}
+
 void setup() {
   Serial.begin(115200);
   analogReadResolution(12);
@@ -180,7 +188,7 @@ void loop() {
     Serial.printf("wifi retry (status=%d)\n", WiFi.status());
   }
 
-  if (Serial.available()) {  // demo override: o = ON, f = OFF, a = toggle auto
+  if (Serial.available()) {  // o=ON f=OFF a=auto s=status ?=help
     char c = Serial.read();
     if (c == 'o') setPump(true);
     if (c == 'f') setPump(false);
@@ -188,6 +196,8 @@ void loop() {
       LOCAL_AUTO = !LOCAL_AUTO;
       Serial.printf("LOCAL_AUTO=%d\n", LOCAL_AUTO);
     }
+    if (c == 's') printStatus();
+    if (c == '?') Serial.println("keys: o=on f=off a=auto s=status");
   }
 
   static unsigned long nextSample = 0;
@@ -198,6 +208,7 @@ void loop() {
   nextSample = millis() + SAMPLE_MS;
 
   float sm = readMoisture();
+  lastMoisture = sm;
 
   // Local rule: dry soil turns the pump ON and leaves it on. When the probe
   // reads wet again, the pump turns OFF. Runs before the network check, so it
@@ -224,6 +235,6 @@ void loop() {
   } else {
     ++fails;   // offline: the local rule above keeps working on its own
   }
-  Serial.printf("sm=%.1f%% raw=%.0f pump=%d auto=%d acks=%s\n",
-                sm, lastRaw, pumpOn, LOCAL_AUTO, lastCommandId.c_str());
+  Serial.printf("sm=%.1f%% raw=%.0f pump=%d auto=%d fails=%d acks=%s\n",
+                sm, lastRaw, pumpOn, LOCAL_AUTO, fails, lastCommandId.c_str());
 }
