@@ -150,6 +150,9 @@ void setup() {
   pinMode(PIN_PUMP, OUTPUT);
   digitalWrite(PIN_PUMP, LOW);
 
+  WiFi.mode(WIFI_STA);
+  WiFi.setHostname("esp32-irrigation");
+  WiFi.setSleep(false);  // keep the 2 s HTTP posts responsive
   WiFi.begin(WIFI_SSID, WIFI_PASS);
   unsigned long t = millis();
   while (WiFi.status() != WL_CONNECTED && millis() - t < 15000) delay(200);

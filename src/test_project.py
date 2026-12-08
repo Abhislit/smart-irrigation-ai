@@ -335,6 +335,8 @@ class FirmwareTest(unittest.TestCase):
             "valueStart",
             "analogReadResolution(12)",
             "analogSetAttenuation(ADC_11db)",
+            "WiFi.setHostname(\"esp32-irrigation\")",
+            "WiFi.setSleep(false)",
         ):
             self.assertIn(token, source)
 
