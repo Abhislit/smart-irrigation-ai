@@ -161,6 +161,7 @@ firmware/esp32_realtime.ino  probe, ingest, one-shot command, local safety
 irrigation-firmware/         Arduino IDE folder (same main sketch + hardware tests)
 models/forecast.joblib       trained bundle, retrained after filtering irrigation windows
 data/irrigation.db           runtime readings (generated, not committed)
+docs/API.md                  HTTP endpoints and curl examples
 docs/superpowers/            approved design spec and implementation plan
 docs/WIRING.md               power, ground, pin and symptom checklist
 ```

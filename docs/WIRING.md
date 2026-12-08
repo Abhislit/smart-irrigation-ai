@@ -32,6 +32,9 @@ polarity when switching between sketches.
 
 ## Measurements before flashing
 
+The firmware uses 12-bit ADC resolution and 11 dB attenuation, so the probe
+range maps to roughly `0–4095` over `0–3.3 V`.
+
 1. Probe `VCC` to probe `GND`: about **3.3 V**.
 2. Probe `AOUT` to `GND`: between **0 V and 3.3 V**, changing when the probe is
    in air versus water.
@@ -53,6 +56,14 @@ polarity when switching between sketches.
 
 ## Serial debug keys
 
-At `115200` baud: `o` forces pump ON, `f` forces pump OFF, `a` toggles local
-auto. The normal log line reports `sm`, `raw`, `pump`, `auto`, and the last
-acknowledged command id.
+At `115200` baud:
+
+- `o` forces pump ON,
+- `f` forces pump OFF,
+- `a` toggles local auto,
+- `s` prints status (moisture, raw ADC, pump, auto, failures, WiFi, IP, last ack),
+- `?` prints the key list.
+
+The normal log line reports `sm`, `raw`, `pump`, `auto`, `fails`, and the last
+acknowledged command id. The board advertises itself as `esp32-irrigation` on
+the router and logs its assigned IP after joining WiFi.
