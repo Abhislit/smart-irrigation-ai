@@ -333,6 +333,8 @@ class FirmwareTest(unittest.TestCase):
             "WiFi.reconnect()",
             "jsonString",
             "valueStart",
+            "analogReadResolution(12)",
+            "analogSetAttenuation(ADC_11db)",
         ):
             self.assertIn(token, source)
 

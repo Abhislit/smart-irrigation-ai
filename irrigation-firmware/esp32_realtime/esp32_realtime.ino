@@ -145,6 +145,8 @@ void pollCommand(float sm) {
 
 void setup() {
   Serial.begin(115200);
+  analogReadResolution(12);
+  analogSetAttenuation(ADC_11db);  // full 0-3.3 V range on GPIO34
   pinMode(PIN_PUMP, OUTPUT);
   digitalWrite(PIN_PUMP, LOW);
 
